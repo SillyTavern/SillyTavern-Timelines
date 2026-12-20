@@ -8,6 +8,22 @@ import { debounce } from '../../../utils.js';
 const saveChatDebounced = debounce(() => getContext().saveChat(), 2000);
 
 /**
+ * Opens a chat of the current group or character.
+ *
+ * @param {string} chatName - Name of the chat, without extension.
+ * @returns {Promise<void>}
+ */
+async function openChat(chatName) {
+    const { groupId, openGroupChat } = getContext();
+
+    if (groupId) {
+        await openGroupChat(groupId, chatName);
+    } else {
+        await openCharacterChat(chatName);
+    }
+}
+
+/**
  * Navigates to a specific chat message in a chat session by adjusting the scroll position.
  * If the message is not initially visible, the function attempts to reveal it either by
  * showing hidden messages or by triggering a button to load more messages.
@@ -44,7 +60,7 @@ export async function navigateToMessage(chatSessionName, messageId, swipeId = -1
     chatSessionName = chatSessionName.replace('.jsonl', '');
 
     // Switch to the requested chat session
-    await openCharacterChat(chatSessionName);  // TODO: special considerations for group chats?
+    await openChat(chatSessionName);
     const chat = $('#chat');
     const sessionLength = chat.children('.mes').length;
 
@@ -90,7 +106,7 @@ export async function navigateToMessage(chatSessionName, messageId, swipeId = -1
         if (branch) {  // Create and open a new branch at target message (and open its target swipe, if any)
             console.info(`Timelines: New chat branch requested by user at message ${messageId} in ${chatSessionName}.`)
             const name = await createBranch(messageId);
-            await openCharacterChat(name);
+            await openChat(name);
             console.info(`Timelines: Created chat branch ${name}.`)
             if (swipeId >= 0) {  // Navigate to the requested swipe, if any.
                 console.info(`Timelines: Displaying swipe ${swipeId + 1} of message ${messageId} in ${name}.`)
@@ -108,7 +124,7 @@ export async function navigateToMessage(chatSessionName, messageId, swipeId = -1
             } else {
                 console.info(`Timelines: Creating new chat branch to reveal stored swipes at non-last message ${messageId} in ${chatSessionName}.`)
                 name = await createBranch(messageId);
-                await openCharacterChat(name);
+                await openChat(name);
                 console.info(`Timelines: Created chat branch ${name}.`)
             }
             console.info(`Timelines: Displaying swipe ${swipeId + 1} of message ${messageId} in ${name}.`)
