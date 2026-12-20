@@ -68,7 +68,7 @@ import { toggleGraphOrientation, highlightNodesByQuery, makeQueryFragments, setG
 import { registerSlashCommand } from '../../../slash-commands.js';
 import { fixMarkdown } from '../../../power-user.js';
 import { hideLoader, showLoader } from '../../../loader.js';
-import { delay } from '../../../utils.js';
+import { delay, escapeHtml } from '../../../utils.js';
 import { t } from '../../../i18n.js';
 
 let defaultSettings = {
@@ -295,7 +295,7 @@ function makeTippy(ele, text, pos) {
                 if (ele.data('msg')) {
                     mesDiv.classList.add('mes_text');
                 }
-                mesDiv.innerHTML = text;
+                mesDiv.innerHTML = DOMPurify.sanitize(text);
                 div.appendChild(mesDiv);
 
                 div.appendChild(document.createElement('hr'));
@@ -313,7 +313,7 @@ function makeTippy(ele, text, pos) {
                     instructionText += `<b>${t`This node is a swipe.`}</b><br>`;
                 }
                 if (ele.data('isBookmark')) {
-                    instructionText += `<b>There is a checkpoint at this node:</b><br>${ele.data('bookmarkName')}<br>`;
+                    instructionText += `<b>There is a checkpoint at this node:</b><br>${escapeHtml(ele.data('bookmarkName'))}<br>`;
                 }
                 if (ele.data('totalSwipes') > 0) {
                     instructionText += `<b>${t`This node has swipes.`}</b> ${t`Click and hold to toggle.`}<br>`;
@@ -376,7 +376,7 @@ function makeNodeTippy(node) {
     };
 
     const truncatedMsg = formatNodeMessage(truncateMessage(node.data('msg')));
-    let content = node.data('name') ? `<b>${node.data('name')}</b> ${truncatedMsg}` : truncatedMsg;
+    let content = node.data('name') ? `<b>${escapeHtml(node.data('name'))}</b> ${truncatedMsg}` : truncatedMsg;
     content = highlightTextSearchMatches(content);
     const tippy = makeTippy(node, content);
     node._tippy = tippy;  // Store the tippy instance on the graph element (so we can hide it later)
@@ -487,7 +487,7 @@ function makeTapTippy(ele) {
             dataItems.forEach(dataItem => {
                 let p = document.createElement('div');
                 p.classList.add(dataItem.className);
-                p.innerHTML = dataItem.content;
+                p.textContent = dataItem.content;
                 div.appendChild(p);
             });
 
@@ -654,7 +654,7 @@ function makeTapTippy(ele) {
                 // This is needed to make the layouts of the Tippy and TapTippy for the root node identical.
                 formattedMsg = `<small><i>This node represents the AI character${ele.data('name').includes(', ') ? 's' : ''} in this set of timelines.</i></small>`;
             }
-            mesDiv.innerHTML = formattedMsg;
+            mesDiv.innerHTML = DOMPurify.sanitize(formattedMsg);
             div.appendChild(mesDiv);
 
             return div;
