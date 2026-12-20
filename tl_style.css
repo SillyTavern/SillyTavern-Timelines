@@ -115,9 +115,13 @@
 }
 
 .timeline-toolbar button:hover {
-    color: red;
+    color: #808080;
     text-decoration: none;
     cursor: pointer;
+}
+
+.timeline-toolbar button.close:hover {
+    color: red;
 }
 
 .legend-toggle,
