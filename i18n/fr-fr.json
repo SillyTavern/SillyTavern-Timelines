@@ -103,5 +103,12 @@
     "Reload Graph [/tl r]": "Recharger le graphe [/tl r]",
     "Zoom to Fit": "Zoomer pour tout voir",
     "Zoom to Current Chat": "Zoomer sur la discussion actuelle",
-    "Search [Ctrl+Shift+F]...": "Rechercher [Ctrl+Maj+F]..."
+    "Search [Ctrl+Shift+F]...": "Rechercher [Ctrl+Maj+F]...",
+    "There is a checkpoint at this node:": "Il y a un point de sauvegarde à ce nœud :",
+    "Show Timeline Legend": "Afficher la légende",
+    "Search Timeline": "Rechercher dans la chronologie",
+    "Search timeline…": "Rechercher…",
+    "Selected node details": "Détails du nœud sélectionné",
+    "Node details": "Détails du nœud",
+    "Close node details": "Fermer les détails du nœud"
 }
