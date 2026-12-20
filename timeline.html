@@ -6,40 +6,40 @@
         </div>
         <div class="inline-drawer-content">
             <div class="timeline-view-settings_block flex-container">
-                <label for="tl_hover_tooltip_fixed" title="Always show the node tooltip at the bottom left of the timeline view. When off, show it near the node." data-i18n="[title]Always show the node tooltip at the bottom left of the timeline view. When off, show it near the node.">Fixed Position for Tooltip</label>
+                <label for="tl_hover_tooltip_fixed" title="Always show the node tooltip at the bottom left of the timeline view. When off, show it near the node." data-i18n="[title]Always show the node tooltip at the bottom left of the timeline view. When off, show it near the node.;Fixed Position for Tooltip">Fixed Position for Tooltip</label>
                 <input id="tl_hover_tooltip_fixed" type="checkbox" />
             </div>
             <div class="timeline-view-settings_block flex-container">
-                <label for="tl_tooltip_fixed" title="Always show the node full info panel at the bottom left of the timeline view. When off, show it near the node." data-i18n="[title]Always show the node full info panel at the bottom left of the timeline view. When off, show it near the node.">Fixed Position for Full Info Panel</label>
+                <label for="tl_tooltip_fixed" title="Always show the node full info panel at the bottom left of the timeline view. When off, show it near the node." data-i18n="[title]Always show the node full info panel at the bottom left of the timeline view. When off, show it near the node.;Fixed Position for Full Info Panel">Fixed Position for Full Info Panel</label>
                 <input id="tl_tooltip_fixed" type="checkbox" />
             </div>
             <div class="timeline-view-settings_block flex-container">
-                <label for="tl_gpu_acceleration" title="Use GPU acceleration for positioning the full info panel that appears when you click a node. If the tooltip arrow tends to disappear, turning this off may help." data-i18n="[title]Use GPU acceleration for positioning the full info panel that appears when you click a node. If the tooltip arrow tends to disappear, turning this off may help.">GPU Accelerated Full Info Panel</label>
+                <label for="tl_gpu_acceleration" title="Use GPU acceleration for positioning the full info panel that appears when you click a node. If the tooltip arrow tends to disappear, turning this off may help." data-i18n="[title]Use GPU acceleration for positioning the full info panel that appears when you click a node. If the tooltip arrow tends to disappear, turning this off may help.;GPU Accelerated Full Info Panel">GPU Accelerated Full Info Panel</label>
                 <input id="tl_gpu_acceleration" type="checkbox" />
             </div>
             <div class="timeline-view-settings_block flex-container">
-                <input value="Style Settings" class="menu_button" type="submit" id="toggleStyleSettings" title="Settings for the visual appearance of the Timelines graph." data-i18n="[title]Settings for the visual appearance of the Timelines graph.">
+                <input value="Style Settings" class="menu_button" type="submit" id="toggleStyleSettings" title="Settings for the visual appearance of the Timelines graph." data-i18n="[title]Settings for the visual appearance of the Timelines graph.;[value]Style Settings">
             </div>
             <!-- The collapsible style settings section -->
             <div id="styleSettingsArea" class="hidden">
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_use_chat_colors" title="Use the colors of the ST GUI theme, instead of the colors configured in Color Settings specifically for this extension." data-i18n="[title]Use the colors of the ST GUI theme, instead of the colors configured in Color Settings specifically for this extension.">Use UI Theme</label>
+                    <label for="tl_use_chat_colors" title="Use the colors of the ST GUI theme, instead of the colors configured in Color Settings specifically for this extension." data-i18n="[title]Use the colors of the ST GUI theme, instead of the colors configured in Color Settings specifically for this extension.;Use UI Theme">Use UI Theme</label>
                     <input id="tl_use_chat_colors" type="checkbox" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_show_legend" title="Show a legend for colors corresponding to different characters and chat checkpoints." data-i18n="[title]Show a legend for colors corresponding to different characters and chat checkpoints.">Show Legend</label>
+                    <label for="tl_show_legend" title="Show a legend for colors corresponding to different characters and chat checkpoints." data-i18n="[title]Show a legend for colors corresponding to different characters and chat checkpoints.;Show Legend">Show Legend</label>
                     <input id="tl_show_legend" type="checkbox" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_auto_expand_swipes" title="Expand swipe nodes when the timeline view first opens, and whenever the graph is refreshed. When off, you can expand them by long-pressing a node, or by pressing the Toggle Swipes button." data-i18n="[title]Expand swipe nodes when the timeline view first opens, and whenever the graph is refreshed. When off, you can expand them by long-pressing a node, or by pressing the Toggle Swipes button.">Auto-expand Swipe Nodes</label>
+                    <label for="tl_auto_expand_swipes" title="Expand swipe nodes when the timeline view first opens, and whenever the graph is refreshed. When off, you can expand them by long-pressing a node, or by pressing the Toggle Swipes button." data-i18n="[title]Expand swipe nodes when the timeline view first opens, and whenever the graph is refreshed. When off, you can expand them by long-pressing a node, or by pressing the Toggle Swipes button.;Auto-expand Swipe Nodes">Auto-expand Swipe Nodes</label>
                     <input id="tl_auto_expand_swipes" type="checkbox" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_swipe_scale" title="When enabled, nodes that have swipes splitting off of them will appear subtly larger, in addition to having the double border." data-i18n="[title]When enabled, nodes that have swipes splitting off of them will appear subtly larger, in addition to having the double border.">Scale Swipe Parent Nodes</label>
+                    <label for="tl_swipe_scale" title="When enabled, nodes that have swipes splitting off of them will appear subtly larger, in addition to having the double border." data-i18n="[title]When enabled, nodes that have swipes splitting off of them will appear subtly larger, in addition to having the double border.;Scale Swipe Parent Nodes">Scale Swipe Parent Nodes</label>
                     <input id="tl_swipe_scale" type="checkbox" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_avatar_as_root" title="Show the AI character's avatar as the graph root node. When off, the root node is blank." data-i18n="[title]Show the AI character's avatar as the graph root node. When off, the root node is blank.">Avatar As Root Node</label>
+                    <label for="tl_avatar_as_root" title="Show the AI character's avatar as the graph root node. When off, the root node is blank." data-i18n="[title]Show the AI character's avatar as the graph root node. When off, the root node is blank.;Avatar As Root Node">Avatar As Root Node</label>
                     <input id="tl_avatar_as_root" type="checkbox" />
                 </div>
                 <!-- DANGER Will Robinson: `onInputChange` in `index.js` depends on some specific things here to update the Timelines settings GUI correctly:
@@ -48,48 +48,48 @@
                    - The 'floatingpoint' class disables integer rounding for displaying the value of a setting.
                 -->
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_zoom_current_chat">Zoom level when zooming to current chat (<span id="tl_zoom_current_chat_value"></span>)</label>
+                    <label for="tl_zoom_current_chat"><span data-i18n="Zoom level when zooming to current chat">Zoom level when zooming to current chat</span> (<span id="tl_zoom_current_chat_value"></span>)</label>
                     <input id="tl_zoom_current_chat" type="range" class="floatingpoint" min="0.1" max="10.0" step="0.1" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
                     <input id="tl_zoom_min_cb" type="checkbox" />
-                    <label for="tl_zoom_min">Minimum zoom level (<span id="tl_zoom_min_value"></span>)</label>
+                    <label for="tl_zoom_min"><span data-i18n="Minimum zoom level">Minimum zoom level</span> (<span id="tl_zoom_min_value"></span>)</label>
                     <input id="tl_zoom_min" type="range" class="floatingpoint" min="0.1" max="10.0" step="0.1" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
                     <input id="tl_zoom_max_cb" type="checkbox" />
-                    <label for="tl_zoom_max">Maximum zoom level (<span id="tl_zoom_max_value"></span>)</label>
+                    <label for="tl_zoom_max"><span data-i18n="Maximum zoom level">Maximum zoom level</span> (<span id="tl_zoom_max_value"></span>)</label>
                     <input id="tl_zoom_max" type="range" class="floatingpoint" min="0.1" max="10.0" step="0.1" />
                 </div>
-                <small>
+                <small data-i18n="All sizes are specified in pixels at zoom level 1.0. The size set here multiplied by the zoom level is the final on-screen size.">
                     All sizes are specified in pixels at zoom level 1.0. The size set here multiplied by the zoom level is the final on-screen size. <!-- See <a href="https://js.cytoscape.org/">Cytoscape documentation</a> for the exact meanings of the settings. -->
                 </small>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_node_width" title="Width of a node, in pixels at zoom level 1.0." data-i18n="[title]Width of a node, in pixels at zoom level 1.0.">Node Width (<span id="tl_node_width_value"></span>)</label>
+                    <label for="tl_node_width" title="Width of a node, in pixels at zoom level 1.0." data-i18n="[title]Width of a node, in pixels at zoom level 1.0."><span data-i18n="Node Width">Node Width</span> (<span id="tl_node_width_value"></span>)</label>
                     <input id="tl_node_width" type="range" min="1" max="100" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_node_height" title="Height of a node, in pixels at zoom level 1.0." data-i18n="[title]Height of a node, in pixels at zoom level 1.0.">Node Height (<span id="tl_node_height_value"></span>)</label>
+                    <label for="tl_node_height" title="Height of a node, in pixels at zoom level 1.0." data-i18n="[title]Height of a node, in pixels at zoom level 1.0."><span data-i18n="Node Height">Node Height</span> (<span id="tl_node_height_value"></span>)</label>
                     <input id="tl_node_height" type="range" min="1" max="100" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_node_separation" title="Separation between adjacent nodes in the same rank." data-i18n="[title]Separation between adjacent nodes in the same rank.">Node Separation (<span id="tl_node_separation_value"></span>)</label>
+                    <label for="tl_node_separation" title="Separation between adjacent nodes in the same rank." data-i18n="[title]Separation between adjacent nodes in the same rank."><span data-i18n="Node Separation">Node Separation</span> (<span id="tl_node_separation_value"></span>)</label>
                     <input id="tl_node_separation" type="range" min="1" max="100" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_edge_separation" title="Separation between adjacent edges in the same rank." data-i18n="[title]Separation between adjacent edges in the same rank.">Edge Separation (<span id="tl_edge_separation_value"></span>)</label>
+                    <label for="tl_edge_separation" title="Separation between adjacent edges in the same rank." data-i18n="[title]Separation between adjacent edges in the same rank."><span data-i18n="Edge Separation">Edge Separation</span> (<span id="tl_edge_separation_value"></span>)</label>
                     <input id="tl_edge_separation" type="range" min="1" max="100" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_rank_separation" title="Separation between each rank in the layout." data-i18n="[title]Separation between each rank in the layout.">Rank Separation (<span id="tl_rank_separation_value"></span>)</label>
+                    <label for="tl_rank_separation" title="Separation between each rank in the layout." data-i18n="[title]Separation between each rank in the layout."><span data-i18n="Rank Separation">Rank Separation</span> (<span id="tl_rank_separation_value"></span>)</label>
                     <input id="tl_rank_separation" type="range" min="1" max="100" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_spacing_factor" title="A multiplicative factor to expand the overall area that the nodes take up." data-i18n="[title]A multiplicative factor to expand the overall area that the nodes take up.">Spacing Factor (<span id="tl_spacing_factor_value"></span>)</label>
+                    <label for="tl_spacing_factor" title="A multiplicative factor to expand the overall area that the nodes take up." data-i18n="[title]A multiplicative factor to expand the overall area that the nodes take up."><span data-i18n="Spacing Factor">Spacing Factor</span> (<span id="tl_spacing_factor_value"></span>)</label>
                     <input id="tl_spacing_factor" type="range" min="1" max="100" />
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_node_ranker" title="How the automatic graph builder assigns a rank (layout depth) to graph nodes." data-i18n="[title]How the automatic graph builder assigns a rank (layout depth) to graph nodes.">Node Ranking Algorithm</label>
+                    <label for="tl_node_ranker" title="How the automatic graph builder assigns a rank (layout depth) to graph nodes." data-i18n="[title]How the automatic graph builder assigns a rank (layout depth) to graph nodes.;Node Ranking Algorithm">Node Ranking Algorithm</label>
                     <select id="tl_node_ranker">
                         <option value="tight-tree">Tight Tree</option>
                         <option value="network-simplex">Network Simplex</option>
@@ -97,38 +97,38 @@
                     </select>
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_node_shape" title="The visual appearance of a node in the graph." data-i18n="[title]The visual appearance of a node in the graph.">Node Shape</label>
+                    <label for="tl_node_shape" title="The visual appearance of a node in the graph." data-i18n="[title]The visual appearance of a node in the graph.;Node Shape">Node Shape</label>
                     <select id="tl_node_shape">
-                        <option value="ellipse">Ellipse</option>
-                        <option value="triangle">Triangle</option>
-                        <option value="round-triangle">Round-Triangle</option>
-                        <option value="rectangle">Rectangle</option>
-                        <option value="round-rectangle">Round-Rectangle</option>
-                        <option value="bottom-round-rectangle">Bottom-Round-Rectangle</option>
-                        <option value="cut-rectangle">Cut-Rectangle</option>
-                        <option value="barrel">Barrel</option>
-                        <option value="rhomboid">Rhomboid</option>
-                        <option value="right-rhomboid">Right-Rhomboid</option>
-                        <option value="diamond">Diamond</option>
-                        <option value="round-diamond">Round-Diamond</option>
-                        <option value="pentagon">Pentagon</option>
-                        <option value="round-pentagon">Round-Pentagon</option>
-                        <option value="hexagon">Hexagon</option>
-                        <option value="round-hexagon">Round-Hexagon</option>
-                        <option value="concave-hexagon">Concave-Hexagon</option>
-                        <option value="heptagon">Heptagon</option>
-                        <option value="round-heptagon">Round-Heptagon</option>
-                        <option value="octagon">Octagon</option>
-                        <option value="round-octagon">Round-Octagon</option>
-                        <option value="star">Star</option>
-                        <option value="tag">Tag</option>
-                        <option value="round-tag">Round-Tag</option>
-                        <option value="vee">Vee</option>
+                        <option value="ellipse" data-i18n="Ellipse">Ellipse</option>
+                        <option value="triangle" data-i18n="Triangle">Triangle</option>
+                        <option value="round-triangle" data-i18n="Round-Triangle">Round-Triangle</option>
+                        <option value="rectangle" data-i18n="Rectangle">Rectangle</option>
+                        <option value="round-rectangle" data-i18n="Round-Rectangle">Round-Rectangle</option>
+                        <option value="bottom-round-rectangle" data-i18n="Bottom-Round-Rectangle">Bottom-Round-Rectangle</option>
+                        <option value="cut-rectangle" data-i18n="Cut-Rectangle">Cut-Rectangle</option>
+                        <option value="barrel" data-i18n="Barrel">Barrel</option>
+                        <option value="rhomboid" data-i18n="Rhomboid">Rhomboid</option>
+                        <option value="right-rhomboid" data-i18n="Right-Rhomboid">Right-Rhomboid</option>
+                        <option value="diamond" data-i18n="Diamond">Diamond</option>
+                        <option value="round-diamond" data-i18n="Round-Diamond">Round-Diamond</option>
+                        <option value="pentagon" data-i18n="Pentagon">Pentagon</option>
+                        <option value="round-pentagon" data-i18n="Round-Pentagon">Round-Pentagon</option>
+                        <option value="hexagon" data-i18n="Hexagon">Hexagon</option>
+                        <option value="round-hexagon" data-i18n="Round-Hexagon">Round-Hexagon</option>
+                        <option value="concave-hexagon" data-i18n="Concave-Hexagon">Concave-Hexagon</option>
+                        <option value="heptagon" data-i18n="Heptagon">Heptagon</option>
+                        <option value="round-heptagon" data-i18n="Round-Heptagon">Round-Heptagon</option>
+                        <option value="octagon" data-i18n="Octagon">Octagon</option>
+                        <option value="round-octagon" data-i18n="Round-Octagon">Round-Octagon</option>
+                        <option value="star" data-i18n="Star">Star</option>
+                        <option value="tag" data-i18n="Tag">Tag</option>
+                        <option value="round-tag" data-i18n="Round-Tag">Round-Tag</option>
+                        <option value="vee" data-i18n="Vee">Vee</option>
                     </select>
                 </div>
 
                 <div class="timeline-view-settings_block flex-container">
-                    <label for="tl_curve_style" title="Style and routing of graph edges." data-i18n="[title]Style and routing of graph edges.">Curve Style</label>
+                    <label for="tl_curve_style" title="Style and routing of graph edges." data-i18n="[title]Style and routing of graph edges.;Curve Style">Curve Style</label>
                     <select id="tl_curve_style">
                         <option value="haystack">Haystack</option>
                         <option value="straight">Straight</option>
@@ -144,20 +144,20 @@
                            https://github.com/cytoscape/cytoscape.js-dagre
                            https://js.cytoscape.org/#layouts
                     -->
-                    <label for="tl_align" title="Alignment for rank nodes." data-i18n="[title]Alignment for rank nodes.">Alignment</label>
+                    <label for="tl_align" title="Alignment for rank nodes." data-i18n="[title]Alignment for rank nodes.;Alignment">Alignment</label>
                     <select id="tl_align">
-                        <option value="UL">Upper Left</option>
-                        <option value="UR">Upper Right</option>
-                        <option value="DL">Down Left</option>
-                        <option value="DR">Down Right</option>
+                        <option value="UL" data-i18n="Upper Left">Upper Left</option>
+                        <option value="UR" data-i18n="Upper Right">Upper Right</option>
+                        <option value="DL" data-i18n="Down Left">Down Left</option>
+                        <option value="DR" data-i18n="Down Right">Down Right</option>
                     </select>
                 </div>
                 <div class="timeline-view-settings_block flex-container">
-                    <input value="Reset Settings" class="menu_button" type="submit" id="resetSettingsBtn" title="Reset all Timelines settings to their default values." data-i18n="[title]Reset all Timelines settings to their default values.">
+                    <input value="Reset Settings" class="menu_button" type="submit" id="resetSettingsBtn" title="Reset all Timelines settings to their default values." data-i18n="[title]Reset all Timelines settings to their default values.;[value]Reset Settings">
                 </div>
             </div>
             <div class="timeline-view-settings_block flex-container">
-                <input value="Color Settings" class="menu_button" type="submit" id="toggleColorSettings" title="Color configuration for Timelines when 'Use UI Theme' in Style Settings is off." data-i18n="[title]Color configuration for Timelines when 'Use UI Theme' in Style Settings is off.">
+                <input value="Color Settings" class="menu_button" type="submit" id="toggleColorSettings" title="Color configuration for Timelines when 'Use UI Theme' in Style Settings is off." data-i18n="[title]Color configuration for Timelines when 'Use UI Theme' in Style Settings is off.;[value]Color Settings">
             </div>
             <div id="colorSettingsArea" class="hidden">
                 <div class="timeline-view-settings_block flex-container">
@@ -178,31 +178,31 @@
                 </div>
             </div>
             <div class="timeline-view-settings_block flex-container">
-                <input id="show_timeline_view" class="menu_button" type="submit" value="Show Timeline" title="Open the timeline view. Same as the slash command '/tl'." data-i18n="[title]Open the timeline view. Same as the slash command '/tl'." />
+                <input id="show_timeline_view" class="menu_button" type="submit" value="Show Timeline" title="Open the timeline view. Same as the slash command '/tl'." data-i18n="[title]Open the timeline view. Same as the slash command '/tl'.;[value]Show Timeline" />
             </div>
             <!-- The Modal -->
             <div class="timelines-modal-storage hidden">  <!-- A place in the DOM to store the modal when not in use -->
                 <div id="timelinesModal" class="modal">  <!-- The transparent outer modal, covering the whole viewport -->
                     <div id="networkContainer">  <!-- The inner modal, i.e. the actual content -->
                         <div class="timeline-toolbar">
-                            <input id="transparent-search" type="text" placeholder="Search [Ctrl+Shift+F]..." />
+                            <input id="transparent-search" type="text" placeholder="Search [Ctrl+Shift+F]..." data-i18n="[placeholder]Search [Ctrl+Shift+F]..." />
                             <div class="timeline-toolbar-actions">
-                                <button class="close fa-solid fa-x" title="Close"></button>
-                                <button class="rotate fa-solid fa-rotate-right" title="Rotate Graph"></button>
-                                <button class="expand fa-solid fa-expand" title="Toggle Expand Swipes"></button>
-                                <button class="reload fa-solid fa-sync" title="Reload Graph [/tl r]"></button>
-                                <button class="zoomtofit fa-solid fa-magnifying-glass-plus" title="Zoom to Fit"></button>
-                                <button class="zoomtocurrent fa-solid fa-magnifying-glass-location" title="Zoom to Current Chat"></button>
-                                <button class="legend-toggle fa-solid fa-list" title="Show Timeline Legend" aria-label="Show Timeline Legend"></button>
-                                <button class="search-toggle fa-solid fa-magnifying-glass" title="Search Timeline" aria-label="Search Timeline"></button>
+                                <button class="close fa-solid fa-x" title="Close" data-i18n="[title]Close"></button>
+                                <button class="rotate fa-solid fa-rotate-right" title="Rotate Graph" data-i18n="[title]Rotate Graph"></button>
+                                <button class="expand fa-solid fa-expand" title="Toggle Expand Swipes" data-i18n="[title]Toggle Expand Swipes"></button>
+                                <button class="reload fa-solid fa-sync" title="Reload Graph [/tl r]" data-i18n="[title]Reload Graph [/tl r]"></button>
+                                <button class="zoomtofit fa-solid fa-magnifying-glass-plus" title="Zoom to Fit" data-i18n="[title]Zoom to Fit"></button>
+                                <button class="zoomtocurrent fa-solid fa-magnifying-glass-location" title="Zoom to Current Chat" data-i18n="[title]Zoom to Current Chat"></button>
+                                <button class="legend-toggle fa-solid fa-list" title="Show Timeline Legend" aria-label="Show Timeline Legend" data-i18n="[title]Show Timeline Legend;[aria-label]Show Timeline Legend"></button>
+                                <button class="search-toggle fa-solid fa-magnifying-glass" title="Search Timeline" aria-label="Search Timeline" data-i18n="[title]Search Timeline;[aria-label]Search Timeline"></button>
                             </div>
                         </div>
                         <div class="graph-container">
                             <!-- Relative positioned container -->
-                            <aside id="timeline-mobile-details" class="timeline-mobile-details" hidden aria-label="Selected node details">
+                            <aside id="timeline-mobile-details" class="timeline-mobile-details" hidden aria-label="Selected node details" data-i18n="[aria-label]Selected node details">
                                 <div class="timeline-mobile-details-header">
-                                    <span>Node details</span>
-                                    <button id="timeline-mobile-details-close" class="fa-solid fa-x" type="button" title="Close node details" aria-label="Close node details"></button>
+                                    <span data-i18n="Node details">Node details</span>
+                                    <button id="timeline-mobile-details-close" class="fa-solid fa-x" type="button" title="Close node details" aria-label="Close node details" data-i18n="[title]Close node details;[aria-label]Close node details"></button>
                                 </div>
                                 <div id="timeline-mobile-details-content" class="timeline-mobile-details-content"></div>
                             </aside>

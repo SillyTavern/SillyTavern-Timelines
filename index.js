@@ -69,6 +69,7 @@ import { registerSlashCommand } from '../../../slash-commands.js';
 import { fixMarkdown } from '../../../power-user.js';
 import { hideLoader, showLoader } from '../../../loader.js';
 import { delay, escapeHtml } from '../../../utils.js';
+import { t } from '../../../i18n.js';
 
 let defaultSettings = {
     nodeWidth: 25,
@@ -398,27 +399,28 @@ function makeTippy(ele, text, pos) {
             let instructionText = '<small><i>';
             if (isNode) {
                 if (ele.data('id') === 'root') {
-                    instructionText += `This node represents the AI character${ele.data('name').includes(', ') ? 's' : ''} in this set of timelines.`;
+                    instructionText += ele.data('name').includes(', ')
+                        ? t`This node represents the AI characters in this set of timelines.`
+                        : t`This node represents the AI character in this set of timelines.`;
                 }
                 if (isSwipe) {
-                    instructionText += '<b>This node is a swipe.</b><br>';
+                    instructionText += `<b>${t`This node is a swipe.`}</b><br>`;
                 }
                 if (ele.data('isBookmark')) {
-                    instructionText += `<b>There is a checkpoint at this node:</b><br>${escapeHtml(ele.data('bookmarkName'))}<br>`;
+                    instructionText += `<b>${t`There is a checkpoint at this node:`}</b><br>${escapeHtml(ele.data('bookmarkName'))}<br>`;
                 }
                 if (ele.data('totalSwipes') > 0) {
-                    instructionText += '<b>This node has swipes.</b> Click and hold to toggle.<br>';
+                    instructionText += `<b>${t`This node has swipes.`}</b> ${t`Click and hold to toggle.`}<br>`;
                 }
                 if (ele.data('msg')) {
-                    instructionText += 'Click to open full info and actions.<br>';
-                    instructionText += 'Double-click to quick-open first matching chat.';
+                    instructionText += `${t`Click to open full info and actions.`}<br>`;
+                    instructionText += t`Double-click to quick-open first matching chat.`;
                 }
                 if (isSwipe) {
-                    instructionText += ('<br>If this swipe is not on the last message in the first matching chat, ' +
-                        'quick-open will create a new branch.');
+                    instructionText += `<br>${t`If this swipe is not on the last message in the first matching chat, quick-open will create a new branch.`}`;
                 }
             } else {  // edge
-                instructionText += 'Click to follow edge.';
+                instructionText += t`Click to follow edge.`;
             }
             instructionText += '</i></small>';
             instructionDiv.innerHTML = instructionText;
@@ -575,7 +577,7 @@ function makeTapTippy(ele) {
                 { content: ele.data('send_date'), className: 'timestamp' },
             ];
             if (ele.data('totalSwipes') > 0) {
-                dataItems.push({ content: `Swipes: ${ele.data('totalSwipes')}`, className: 'timestamp' });
+                dataItems.push({ content: t`Swipes: ${ele.data('totalSwipes')}`, className: 'timestamp' });
             }
 
             // Build the HTML
@@ -663,7 +665,7 @@ function makeTapTippy(ele) {
                     const prevBtn = document.createElement('button');
                     prevBtn.classList.add('menu_button', 'widthNatural', 'timeline-session-step');
                     prevBtn.textContent = '<';  // ◀ triangle to the left
-                    prevBtn.title = `Zoom to previous message in "${sessionName}".`;  // TODO: data-i18n?
+                    prevBtn.title = t`Zoom to previous message in "${sessionName}".`;
                     const prevMessageSelector = makeTimelineNavigationMessageSelector(file_name, -1);
                     prevBtn.addEventListener('click', makeTimelineNavigationClickListener(prevMessageSelector));
                     if (isSwipe || messageId === 0) {
@@ -676,7 +678,7 @@ function makeTapTippy(ele) {
                     const nextBtn = document.createElement('button');
                     nextBtn.classList.add('menu_button', 'widthNatural', 'timeline-session-step');
                     nextBtn.textContent = '>';  // ▶ triangle to the right
-                    nextBtn.title = `Zoom to next message in "${sessionName}".`;  // TODO: data-i18n?
+                    nextBtn.title = t`Zoom to next message in "${sessionName}".`;
                     const nextMessageSelector = makeTimelineNavigationMessageSelector(file_name, 1);
                     nextBtn.addEventListener('click', makeTimelineNavigationClickListener(nextMessageSelector));
                     if (isSwipe || isLastMessage) {
@@ -689,7 +691,7 @@ function makeTapTippy(ele) {
                     const navigateBtn = document.createElement('button');
                     navigateBtn.classList.add('menu_button', 'timeline-session-open');
                     navigateBtn.textContent = sessionName;
-                    navigateBtn.title = `Find and open this message in "${sessionName}".`;  // TODO: data-i18n?
+                    navigateBtn.title = t`Find and open this message in "${sessionName}".`;
                     navigateBtn.addEventListener('click', function () {
                         if (ele.data('isSwipe')) {
                             navigateToMessage(file_name, messageId, ele.data('swipeId'));
@@ -713,7 +715,7 @@ function makeTapTippy(ele) {
                     branchBtn.classList.add('branch_button', 'timeline-session-branch');
                     branchBtn.textContent = '→'; // Arrow to the right
                     branchBtn.classList.add('menu_button', 'widthNatural');
-                    branchBtn.title = `Create a new branch from "${sessionName}", at this message, and open it.`;  // TODO: data-i18n?
+                    branchBtn.title = t`Create a new branch from "${sessionName}", at this message, and open it.`;
                     branchBtn.addEventListener('click', function () {
                         if (ele.data('isSwipe'))
                             navigateToMessage(file_name, messageId, ele.data('swipeId'), true);
@@ -845,7 +847,7 @@ function createLegend(cy) {
         // If the color is defined and is not yet in the map
         if (color && !edgeColors.has(color)) {
             edgeColors.set(color, bookmarkName); // Set the color as key and bookmarkName as its value
-            createLegendItem(cy, legendContainer, { color, text: bookmarkName || `Path of ${color}`, colorKey: color }, 'line');
+            createLegendItem(cy, legendContainer, { color, text: bookmarkName || t`Path of ${color}`, colorKey: color }, 'line');
         }
     });
 }
@@ -1301,7 +1303,7 @@ function setupEventHandlers(cy, nodeData) {
         modal.classList.remove('timeline-legend-open');
         modal.classList.toggle('timeline-search-open');
         if (modal.classList.contains('timeline-search-open')) {
-            textSearchElement.placeholder = 'Search timeline…';
+            textSearchElement.placeholder = t`Search timeline…`;
             textSearchElement.focus();
             textSearchElement.select();
         }
@@ -1504,7 +1506,7 @@ function setupEventHandlers(cy, nodeData) {
 
         // If ambiguous, show which chat file was selected
         if (chat_sessions.length > 1) {
-            toastr.info(`Multiple matches, auto-picked "${file_name}"`);
+            toastr.info(t`Multiple matches, auto-picked "${file_name}"`);
         }
 
         if (node.data('isSwipe')) {
@@ -1752,7 +1754,7 @@ async function onTimelineButtonClick() {
     setTimeout(() => {
         let textSearchElement = document.getElementById('transparent-search');
         if (!isMobileTimelineLayout()) {
-            textSearchElement.placeholder = 'Search [Ctrl+Shift+F]...';
+            textSearchElement.placeholder = t`Search [Ctrl+Shift+F]...`;
             textSearchElement.focus();
             textSearchElement.select();  // select content for easy erasing
         }
@@ -1787,7 +1789,7 @@ jQuery(async () => {
     const getContainer = () => $(document.getElementById('timelines_container') ?? document.getElementById('extensions_settings'));
     getContainer().append(settingsHtml);
     $('#show_timeline_view').on('click', onTimelineButtonClick);
-    registerSlashCommand('tl', slashCommandHandler, [], '/tl Show the timeline, "/tl r" to reload the graph', false, true);
+    registerSlashCommand('tl', slashCommandHandler, [], t`/tl Show the timeline, "/tl r" to reload the graph`, false, true);
 
     // Bind listeners to the specific inputs; format: {html_ui_id: name_in_default_settings, ...}
     const idsToSettingsMap = {
